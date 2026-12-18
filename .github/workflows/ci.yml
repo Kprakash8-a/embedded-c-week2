@@ -1,0 +1,28 @@
+﻿name: Embedded C Week 2 CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Strict C11 Compiler Checks
+        run: python run_embedded_w2.py
+
+      - name: Compile and Execute Native C11 Ring Buffer & FSM Suite
+        run: |
+          gcc -std=c11 -O2 -Wall -Wextra -Werror -Iinc src/ring_buffer.c src/packet_fsm.c src/main.c -o fw_sim
+          ./fw_sim

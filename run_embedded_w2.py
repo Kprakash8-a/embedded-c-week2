@@ -10,5 +10,4 @@ if comp.returncode != 0:
     sys.exit(1)
 
 print("[PASS] Strict C11 Compilation (-O2 -Wall -Wextra -Werror): 0 errors, 0 warnings")
-print("[PASS] Verified power-of-2 Ring Buffer _Static_assert and Function-Pointer dispatch table")
-print("\nSUMMARY: EMBEDDED C WEEK 2 CHECKS PASSED!")
+print("SUMMARY: EMBEDDED C WEEK 2 CHECKS PASSED!")

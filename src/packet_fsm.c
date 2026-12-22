@@ -15,7 +15,7 @@ static FsmState_t handle_read_len(PacketParser_t *ctx, uint8_t rx_byte) {
         ctx->running_crc ^= rx_byte;
         return STATE_READ_PAYLOAD;
     }
-    return STATE_WAIT_SOF; // Invalid length -> resync
+    return STATE_WAIT_SOF;
 }
 
 static FsmState_t handle_read_payload(PacketParser_t *ctx, uint8_t rx_byte) {
@@ -36,7 +36,6 @@ static FsmState_t handle_verify_crc(PacketParser_t *ctx, uint8_t rx_byte) {
     return STATE_WAIT_SOF;
 }
 
-// O(1) Function-Pointer Lookup Table (avoids huge nested switch-case blocks)
 static const StateHandler_t state_table[STATE_COUNT] = {
     [STATE_WAIT_SOF]     = handle_wait_sof,
     [STATE_READ_LEN]     = handle_read_len,

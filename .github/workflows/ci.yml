@@ -1,4 +1,4 @@
-﻿name: Embedded C Week 2 CI
+name: Embedded C Week 2 CI
 
 on:
   push:

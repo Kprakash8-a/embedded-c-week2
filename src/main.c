@@ -26,18 +26,20 @@ int main(void) {
     PacketParser_t parser;
     fsm_init(&parser);
 
-    const uint8_t stream[] = {
-        0x00U, 0x12U,
-        0xAAU, 0x02U, 0x55U, 0x0FU, 0x58U,
-        0xAAU, 0x01U, 0x77U, 0xFFU
-    };
-
-    for (size_t i = 0U; i < sizeof(stream); i++) {
-        fsm_step(&parser, stream[i]);
+    // 1. Feed Valid Packet #1: [SOF=0xAA] [LEN=2] [0x55] [0x0F] [CRC = 2 ^ 0x55 ^ 0x0F = 0x58]
+    const uint8_t pkt1[] = { 0x00U, 0x12U, 0xAAU, 0x02U, 0x55U, 0x0FU, 0x58U };
+    for (size_t i = 0U; i < sizeof(pkt1); i++) {
+        fsm_step(&parser, pkt1[i]);
     }
-
-    if (parser.valid_packets != 1U || parser.crc_errors != 1U) return 10;
+    if (parser.valid_packets != 1U || parser.crc_errors != 0U) return 10;
     if (parser.payload[0] != 0x55U || parser.payload[1] != 0x0FU) return 11;
+
+    // 2. Feed Corrupted Packet #2: [SOF=0xAA] [LEN=1] [0x77] [BAD_CRC=0xFF]
+    const uint8_t pkt2[] = { 0xAAU, 0x01U, 0x77U, 0xFFU };
+    for (size_t i = 0U; i < sizeof(pkt2); i++) {
+        fsm_step(&parser, pkt2[i]);
+    }
+    if (parser.valid_packets != 1U || parser.crc_errors != 1U) return 12;
     printf("[PASS] Test 2: Function-Pointer FSM parsed valid frame & caught CRC error\n");
 
     printf("\nSUMMARY: ALL EMBEDDED C WEEK 2 TESTS PASSED!\n");

@@ -1,4 +1,4 @@
-﻿#include <stdio.h>
+#include <stdio.h>
 #include "ring_buffer.h"
 #include "packet_fsm.h"
 
